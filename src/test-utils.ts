@@ -1,3 +1,4 @@
+import type { VueWrapper } from '@vue/test-utils'
 import { vi } from 'vitest'
 import { API_URL } from '@/services/api'
 
@@ -28,4 +29,20 @@ export function mockApi(handler: Handler) {
     return handler(call)
   })
   return calls
+}
+
+export function select(wrapper: VueWrapper<any>, label: string) {
+  const match = wrapper
+    .findAllComponents({ name: 'VSelect' })
+    .find((component) => component.props('label') === label)
+  if (!match) throw new Error(`Select "${label}" not found`)
+  return match
+}
+
+export function button(wrapper: VueWrapper<any>, name: string) {
+  const match = wrapper
+    .findAll('button, a, [role="button"]')
+    .find((element) => element.attributes('aria-label') === name || element.text() === name)
+  if (!match) throw new Error(`Button "${name}" not found`)
+  return match
 }
