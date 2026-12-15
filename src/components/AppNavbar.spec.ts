@@ -6,8 +6,9 @@ import { button, isSpinnerVisible, json, mockApi, mountApp } from '@/test-utils'
 describe('AppNavbar', () => {
   it.each([
     ['/users', 'Users'],
+    ['/users/1', 'Users'],
   ])('highlights the current section on %s', async (path, title) => {
-    mockApi(() => json([]))
+    mockApi((call) => json(call.path === 'users/1' ? { id: 1 } : []))
     const { wrapper } = await mountApp(path)
 
     expect(wrapper.findAll('.current-link').map((link) => link.text())).toEqual([title])
