@@ -1,0 +1,26 @@
+# Compiled output
+/dist
+*.tsbuildinfo
+
+# Node
+/node_modules
+npm-debug.log
+
+# Environment
+*.local
+.vercel
+
+# IDEs and editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Miscellaneous
+/coverage
+
+# System files
+.DS_Store
+Thumbs.db
