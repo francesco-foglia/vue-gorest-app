@@ -5,6 +5,7 @@ import App from '@/App.vue'
 import vuetify from '@/plugins/vuetify'
 import { createAppRouter } from '@/router'
 import { API_URL } from '@/services/api'
+import { isLoggedIn } from '@/services/auth'
 
 export interface ApiCall {
   method: string
@@ -35,7 +36,8 @@ export function mockApi(handler: Handler) {
   return calls
 }
 
-export async function mountApp(path: string) {
+export async function mountApp(path: string, { loggedIn = true } = {}) {
+  isLoggedIn.value = loggedIn
   const router = createAppRouter(createMemoryHistory())
   router.push(path)
   await router.isReady()

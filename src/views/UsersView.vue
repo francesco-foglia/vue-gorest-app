@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import AppNavbar from '@/components/AppNavbar.vue'
 import AppSpinner from '@/components/AppSpinner.vue'
 import PaginationBar from '@/components/PaginationBar.vue'
 import SearchField from '@/components/SearchField.vue'
@@ -65,6 +66,8 @@ load()
 </script>
 
 <template>
+  <AppNavbar />
+
   <div class="2xl:container mx-auto">
     <div class="w-full min-h-[calc(100vh-60px)] mt-[60px] pt-12 pb-6 px-[5%] relative">
 

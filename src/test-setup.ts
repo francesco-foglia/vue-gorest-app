@@ -1,6 +1,7 @@
 import { enableAutoUnmount } from '@vue/test-utils'
 import { afterEach, beforeEach, vi } from 'vitest'
 import { useSnackbar } from '@/composables/useSnackbar'
+import { isLoggedIn } from '@/services/auth'
 
 // jsdom does not implement these browser APIs used by Vuetify
 class ResizeObserverStub {
@@ -19,6 +20,7 @@ enableAutoUnmount(afterEach)
 
 beforeEach(() => {
   sessionStorage.clear()
+  isLoggedIn.value = false
   useSnackbar().isVisible.value = false
 })
 
