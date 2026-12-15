@@ -1,0 +1,21 @@
+/* Linked before any other stylesheet: the bundler does not guarantee the order of imported CSS. */
+@layer tailwind-theme;
+
+@layer vuetify-core {
+  @layer reset, base;
+}
+
+@layer app-base;
+
+@layer vuetify-components;
+@layer vuetify-overrides;
+
+@layer vuetify-utilities {
+  @layer theme-base, typography, helpers, theme-background, theme-foreground;
+}
+
+@layer tailwind-utilities;
+
+@layer vuetify-final {
+  @layer transitions, trumps;
+}
