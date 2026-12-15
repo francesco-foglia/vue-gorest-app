@@ -10,6 +10,7 @@ const { isLoading, track } = useLoading()
 
 const links = [
   { path: '/users', title: 'Users' },
+  { path: '/posts', title: 'Posts' },
 ]
 
 async function onLogout() {

@@ -7,6 +7,7 @@ describe('AppNavbar', () => {
   it.each([
     ['/users', 'Users'],
     ['/users/1', 'Users'],
+    ['/posts', 'Posts'],
   ])('highlights the current section on %s', async (path, title) => {
     mockApi((call) => json(call.path === 'users/1' ? { id: 1 } : []))
     const { wrapper } = await mountApp(path)

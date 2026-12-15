@@ -8,6 +8,7 @@ export function createAppRouter(history: RouterHistory = createWebHistory()) {
       { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
       { path: '/users', name: 'users', component: () => import('@/views/UsersView.vue') },
       { path: '/users/:id', name: 'user', component: () => import('@/views/UserView.vue'), props: true },
+      { path: '/posts', name: 'posts', component: () => import('@/views/PostsView.vue') },
       { path: '/:pathMatch(.*)*', redirect: '/users' },
     ],
   })
