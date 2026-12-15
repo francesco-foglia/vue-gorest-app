@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterView } from 'vue-router'
 import { useSnackbar } from '@/composables/useSnackbar'
 
 const { message, isVisible } = useSnackbar()
@@ -7,7 +8,7 @@ const { message, isVisible } = useSnackbar()
 <template>
   <v-app>
     <main>
-      <h1>Vue Gorest App</h1>
+      <RouterView />
     </main>
 
     <v-snackbar v-model="isVisible" :timeout="-1" color="surface">

@@ -1,5 +1,9 @@
-import type { VueWrapper } from '@vue/test-utils'
+import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { vi } from 'vitest'
+import { createMemoryHistory } from 'vue-router'
+import App from '@/App.vue'
+import vuetify from '@/plugins/vuetify'
+import { createAppRouter } from '@/router'
 import { API_URL } from '@/services/api'
 
 export interface ApiCall {
@@ -31,6 +35,23 @@ export function mockApi(handler: Handler) {
   return calls
 }
 
+export async function mountApp(path: string) {
+  const router = createAppRouter(createMemoryHistory())
+  router.push(path)
+  await router.isReady()
+  const wrapper = mount(App, { global: { plugins: [router, vuetify] }, attachTo: document.body })
+  await flushPromises()
+  return { wrapper, router }
+}
+
+export function field(wrapper: VueWrapper<any>, label: string) {
+  const match = wrapper
+    .findAllComponents({ name: 'VInput' })
+    .find((input) => input.find('label').text() === label)
+  if (!match) throw new Error(`Field "${label}" not found`)
+  return match.find<HTMLInputElement>('input, textarea')
+}
+
 export function select(wrapper: VueWrapper<any>, label: string) {
   const match = wrapper
     .findAllComponents({ name: 'VSelect' })
@@ -45,4 +66,12 @@ export function button(wrapper: VueWrapper<any>, name: string) {
     .find((element) => element.attributes('aria-label') === name || element.text() === name)
   if (!match) throw new Error(`Button "${name}" not found`)
   return match
+}
+
+export function isSpinnerVisible(wrapper: VueWrapper<any>) {
+  return wrapper.find('.v-progress-circular').exists()
+}
+
+export function snackbarText() {
+  return document.querySelector('.v-snackbar__content')?.textContent?.trim()
 }
