@@ -5,20 +5,11 @@ defineProps<{ comments: Comment[] }>()
 </script>
 
 <template>
-  <h4 class="px-6">Comments ({{ comments.length }})</h4>
-  <div v-if="comments.length > 0" class="px-6">
-    <div v-for="comment in comments" :key="comment.id" class="mt-7 flex justify-start items-start">
-      <div>
-        <v-icon icon="person" />&nbsp;
-      </div>
-      <div>
-        <div class="mb-1">
-          <small class="bg-[#202124] break-all p-1 rounded">
-            {{ comment.name }} - {{ comment.email }}
-          </small>
-        </div>
-        <p>{{ comment.body }}</p>
-      </div>
-    </div>
-  </div>
+  <h4>Comments ({{ comments.length }})</h4>
+  <v-list v-if="comments.length > 0">
+    <v-list-item v-for="comment in comments" :key="comment.id" class="px-0" prepend-icon="person">
+      <v-list-item-title class="whitespace-normal break-all">{{ comment.name }} - {{ comment.email }}</v-list-item-title>
+      <p class="text-sm opacity-70">{{ comment.body }}</p>
+    </v-list-item>
+  </v-list>
 </template>

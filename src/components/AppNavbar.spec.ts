@@ -12,7 +12,7 @@ describe('AppNavbar', () => {
     mockApi((call) => json(call.path === 'users/1' ? { id: 1 } : []))
     const { wrapper } = await mountApp(path)
 
-    expect(wrapper.findAll('.current-link').map((link) => link.text())).toEqual([title])
+    expect(wrapper.findAll('.v-btn--active').map((link) => link.text())).toEqual([title])
   })
 
   it('logs out after a short delay', async () => {

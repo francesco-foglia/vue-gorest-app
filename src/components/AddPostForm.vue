@@ -32,12 +32,11 @@ async function onSubmit() {
 </script>
 
 <template>
-  <form :key="formKey" @submit.prevent="onSubmit">
+  <form :key="formKey" class="pt-2 flex flex-col items-start gap-2" @submit.prevent="onSubmit">
     <v-text-field v-model="form.title" class="w-full max-w-[500px]" label="Title *" :rules="[required]" />
     <v-textarea v-model="form.body" class="w-full max-w-[500px]" label="Text *" rows="4" no-resize
       :rules="[required]" />
-    <v-btn type="submit" color="primary" aria-label="Add post" :disabled="!isValid || isSubmitting">
-      <v-icon icon="add" />
-    </v-btn>
+    <v-btn type="submit" color="primary" prepend-icon="add" aria-label="Add post"
+      :disabled="!isValid || isSubmitting">Add</v-btn>
   </form>
 </template>

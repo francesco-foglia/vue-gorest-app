@@ -17,7 +17,7 @@ function respond({ method, path }: ApiCall) {
 async function openPanel(wrapper: VueWrapper<any>, title: string) {
   await button(wrapper, 'Show comments').trigger('click')
   await flushPromises()
-  await button(wrapper, title).trigger('click')
+  await wrapper.findAll('.v-expansion-panel-title').find((panel) => panel.text().includes(title))!.trigger('click')
   await flushPromises()
 }
 

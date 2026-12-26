@@ -7,14 +7,14 @@ const { message, isVisible } = useSnackbar()
 
 <template>
   <v-app>
-    <main>
+    <v-main>
       <RouterView />
-    </main>
+    </v-main>
 
-    <v-snackbar v-model="isVisible" :timeout="-1" color="surface">
+    <v-snackbar v-model="isVisible" :timeout="-1">
       {{ message }}
       <template #actions>
-        <v-btn size="small" aria-label="Close message" @click="isVisible = false">❌</v-btn>
+        <v-btn icon="close" size="small" aria-label="Close message" @click="isVisible = false" />
       </template>
     </v-snackbar>
   </v-app>

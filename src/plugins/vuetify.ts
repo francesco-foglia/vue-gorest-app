@@ -10,23 +10,10 @@ export default createVuetify({
   },
   theme: {
     defaultTheme: 'dark',
-    themes: {
-      dark: {
-        colors: {
-          background: '#292A2D',
-          'on-background': '#FFFFFF',
-          surface: '#424242',
-          'on-surface': '#FFFFFF',
-          primary: '#C2185B',
-          'on-primary': '#FFFFFF',
-          error: '#F44336',
-        },
-      },
-    },
   },
   defaults: {
-    VTextField: { variant: 'underlined', color: 'primary' },
-    VTextarea: { variant: 'underlined', color: 'primary' },
-    VSelect: { variant: 'underlined', color: 'primary' },
+    VTextField: { variant: 'outlined', color: 'primary' },
+    VTextarea: { variant: 'outlined', color: 'primary' },
+    VSelect: { variant: 'outlined', color: 'primary' },
   },
 })

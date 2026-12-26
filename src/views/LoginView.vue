@@ -29,44 +29,35 @@ async function onSubmit() {
 </script>
 
 <template>
-  <div class="w-full h-screen py-12 px-[5%] flex flex-col relative">
+  <div class="min-h-screen py-12 px-[5%] flex justify-center items-center">
+    <v-card class="w-full max-w-[550px] p-4">
+      <v-card-title tag="h1">Vue Gorest App</v-card-title>
+      <v-card-subtitle>Login</v-card-subtitle>
 
-    <div class="w-full m-auto mb-0 flex flex-col justify-center items-center">
-      <h1>Vue Gorest App</h1>
-      <h2>Login</h2>
-      <p>
-        Click <a href="https://gorest.co.in/consumer/login" target="_blank" rel="noopener noreferrer nofollow"
-          class="text-[#c2185b] hover:underline">here</a> to get your access token
-      </p>
-      <p v-if="errorMessage && token.trim()" class="text-[#f44336]">
-        {{ errorMessage }}
-      </p>
-    </div>
+      <v-card-text>
+        <p class="mb-6">
+          Click <a href="https://gorest.co.in/consumer/login" target="_blank" rel="noopener noreferrer nofollow"
+            class="text-primary hover:underline">here</a> to get your access token
+        </p>
 
-    <div class="w-full m-auto mt-0 text-center">
-      <form @submit.prevent="onSubmit">
-        <v-text-field v-model="token" class="w-full max-w-[550px] mx-auto" label="Token *"
-          :type="isTokenHidden ? 'password' : 'text'" :rules="[required]" @click:control="errorMessage = ''">
-          <template #append-inner>
-            <v-btn variant="text" size="small" density="compact" icon :aria-label="isTokenHidden ? 'Show token' : 'Hide token'"
-              @click="isTokenHidden = !isTokenHidden">
-              <v-icon :icon="isTokenHidden ? 'visibility_off' : 'visibility'" />
-            </v-btn>
-          </template>
-        </v-text-field>
-        <v-btn type="submit" color="primary" class="mt-[50px]" :disabled="!token.trim()">Login</v-btn>
-      </form>
-    </div>
+        <v-alert v-if="errorMessage && token.trim()" class="mb-6" type="error" variant="tonal" icon="error"
+          :text="errorMessage" />
+
+        <form @submit.prevent="onSubmit">
+          <v-text-field v-model="token" class="mb-2" label="Token *" :type="isTokenHidden ? 'password' : 'text'"
+            :rules="[required]" @click:control="errorMessage = ''">
+            <template #append-inner>
+              <v-btn variant="text" size="small" density="compact" icon
+                :aria-label="isTokenHidden ? 'Show token' : 'Hide token'" @click="isTokenHidden = !isTokenHidden">
+                <v-icon :icon="isTokenHidden ? 'visibility_off' : 'visibility'" />
+              </v-btn>
+            </template>
+          </v-text-field>
+          <v-btn type="submit" color="primary" block :disabled="!token.trim()">Login</v-btn>
+        </form>
+      </v-card-text>
+    </v-card>
 
     <AppSpinner :show="isLoading" />
-
   </div>
 </template>
-
-<style scoped>
-h1,
-h2,
-p {
-  margin-bottom: 50px;
-}
-</style>

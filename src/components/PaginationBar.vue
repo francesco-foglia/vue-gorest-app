@@ -23,47 +23,26 @@ const results = computed(() => {
 </script>
 
 <template>
-  <template v-if="!isEmpty">
-    <div class="flex flex-col sm:flex-row justify-start items-start">
-      <div class="w-[180px] mr-8 mb-4">
-        <v-select label="Items per page:" :items="[20, 40, 60, 80, 100]"
-          @update:model-value="emit('change-results-per-page', $event)" />
-      </div>
+  <div v-if="!isEmpty" class="flex flex-wrap items-start gap-x-8 gap-y-2">
+    <v-select class="w-[180px] max-w-[180px]" label="Items per page:" :items="[20, 40, 60, 80, 100]"
+      @update:model-value="emit('change-results-per-page', $event)" />
 
-      <div class="mr-4 mb-4">
-        <p><span class="text-[#c2185b]">Page:</span> {{ currentPage }} of {{ pages }}</p>
-        <div class="mb-2"></div>
-        <p><span class="text-[#c2185b]">Results:</span> {{ results }}</p>
-      </div>
+    <div>
+      <p><span class="text-primary">Page:</span> {{ currentPage }} of {{ pages }}</p>
+      <p class="mt-2"><span class="text-primary">Results:</span> {{ results }}</p>
     </div>
 
-    <div class="flex flex-wrap justify-start items-start">
-      <div class="w-[180px] mr-8 mb-4">
-        <v-btn color="primary" aria-label="First page" :disabled="currentPage === 1" @click="emit('change-page', 1)">
-          <v-icon icon="first_page" />
-        </v-btn>
-        <span class="mr-4"></span>
-        <v-btn color="primary" aria-label="Last page" :disabled="currentPage === pages"
-          @click="emit('change-page', pages)">
-          <v-icon icon="last_page" />
-        </v-btn>
-      </div>
-
-      <div class="mr-4 mb-4">
-        <v-btn color="primary" aria-label="Previous page" :disabled="currentPage === 1"
-          @click="emit('change-page', currentPage - 1)">
-          <v-icon icon="arrow_back" />
-        </v-btn>
-        <span class="mr-4"></span>
-        <v-btn color="primary" aria-label="Next page" :disabled="currentPage === pages"
-          @click="emit('change-page', currentPage + 1)">
-          <v-icon icon="arrow_forward" />
-        </v-btn>
-      </div>
+    <div class="w-full flex gap-2">
+      <v-btn icon="first_page" variant="tonal" color="primary" aria-label="First page" :disabled="currentPage === 1"
+        @click="emit('change-page', 1)" />
+      <v-btn icon="chevron_left" variant="tonal" color="primary" aria-label="Previous page"
+        :disabled="currentPage === 1" @click="emit('change-page', currentPage - 1)" />
+      <v-btn icon="chevron_right" variant="tonal" color="primary" aria-label="Next page"
+        :disabled="currentPage === pages" @click="emit('change-page', currentPage + 1)" />
+      <v-btn icon="last_page" variant="tonal" color="primary" aria-label="Last page" :disabled="currentPage === pages"
+        @click="emit('change-page', pages)" />
     </div>
-  </template>
-
-  <div v-else-if="!isLoading" class="mt-5">
-    <p>No results found</p>
   </div>
+
+  <p v-else-if="!isLoading">No results found</p>
 </template>

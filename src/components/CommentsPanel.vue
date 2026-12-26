@@ -8,23 +8,22 @@ const emit = defineEmits<{ close: []; 'comment-added': [] }>()
 </script>
 
 <template>
-  <div class="relative">
-    <div class="absolute top-[12px] left-[calc(100%-48px)] lg:left-[calc(50%-48px)] z-[2]">
-      <v-icon icon="close" class="bg-[#c2185b] text-white rounded cursor-pointer" aria-label="Close comments"
-        @click="emit('close')" />
-    </div>
+  <div>
+    <div class="flex items-start gap-2 mb-6">
+      <div class="w-full lg:w-1/2 flex flex-col gap-4">
+        <slot />
 
-    <div class="w-full lg:w-1/2 mb-10">
-      <slot />
+        <v-expansion-panels bg-color="surface-light">
+          <v-expansion-panel>
+            <v-expansion-panel-title>Add Comment</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <AddCommentForm :post-id="postId" @added="emit('comment-added')" />
+            </v-expansion-panel-text>
+          </v-expansion-panel>
+        </v-expansion-panels>
+      </div>
 
-      <v-expansion-panels>
-        <v-expansion-panel>
-          <v-expansion-panel-title hide-actions>Add Comment</v-expansion-panel-title>
-          <v-expansion-panel-text>
-            <AddCommentForm :post-id="postId" @added="emit('comment-added')" />
-          </v-expansion-panel-text>
-        </v-expansion-panel>
-      </v-expansion-panels>
+      <v-btn icon="close" variant="text" aria-label="Close comments" @click="emit('close')" />
     </div>
 
     <CommentList :comments="comments" />
